@@ -1,0 +1,12 @@
+{
+  "plugin": {
+    "kind": "new",
+    "idPrefix": "tusage"
+  },
+  "name": "显示总的用量",
+  "purpose": "在当前会话输入框下方显示累计输入、输出和总 Token 用量。",
+  "code": {
+    "clientModule": "./index.mjs",
+    "clientExport": "clientCode"
+  }
+}
