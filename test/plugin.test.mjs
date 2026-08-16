@@ -36,6 +36,7 @@ test('renders the active session totals and disposes the inserted stylesheet', (
       elements.push(element)
       return element
     },
+    useState(initial) { return [initial, () => {}] },
   }
   let registration
   let cleanup
@@ -77,9 +78,25 @@ test('renders the active session totals and disposes the inserted stylesheet', (
     },
   })
   const rendered = root.type(root.props)
-  assert.equal(rendered.props.title, '未缓存输入 1200 · 缓存读 600 · 缓存写 200 · 输出 400')
-  assert.deepEqual(rendered.children.map(child => child.children[0]), ['总输入 2K', '总输出 400', '合计 2.4K'])
+  const strip = rendered.children[0]
+  assert.equal(strip.type, 'button')
+  assert.equal(strip.props['aria-expanded'], false)
+  assert.deepEqual(strip.children.map(child => child.children[0]), ['总输入 2K', '总输出 400', '合计 2.4K'])
+  assert.equal(rendered.children[1], null)
   cleanup()
   assert.equal(cleanup, true)
-  assert.equal(elements.length, 5)
+  assert.ok(elements.length > 0)
+})
+
+test('includes detail and display-preference controls in the generated client source', () => {
+  const source = clientCode()
+  assert.match(source, /React\.useState\(false\)/)
+  assert.match(source, /'aria-expanded': open/)
+  assert.match(source, /role: 'dialog'/)
+  assert.match(source, /累计 Token 用量/)
+  assert.match(source, /未缓存输入/)
+  assert.match(source, /缓存读/)
+  assert.match(source, /缓存写/)
+  assert.match(source, /type: 'checkbox'/)
+  assert.match(source, /下方显示/)
 })

@@ -8,7 +8,7 @@ It renders three values:
 总输入 12.3K · 总输出 4.5K · 合计 16.8K
 ```
 
-Hover the strip for the underlying uncached-input, cache-read, cache-write, and output totals.
+Click the strip to open a detail panel with uncached-input, cache-read, cache-write, and output totals. The same panel lets each user choose whether **总输入**, **总输出**, and **合计** appear in the strip. Choices are local to the current browser plugin run and reset when the plugin stops or restarts.
 
 ## Data and scope
 
